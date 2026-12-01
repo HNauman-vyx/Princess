@@ -26,6 +26,7 @@ export interface MemoryPhoto {
   caption: string;
   dateLabel?: string;
   description?: string;
+  filter?: 'rose-glow' | 'dreamy-violet';
 }
 
 export interface CollectibleData {

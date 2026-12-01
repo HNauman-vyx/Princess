@@ -1,8 +1,7 @@
-Place your personal photographs in this folder as:
-  photo1.jpg
-  photo2.jpg
-  photo3.jpg
-  ... (any number of photos!)
+The anniversary gallery currently uses:
+  our-little-call.png
+  our-silly-filter-moment.png
 
-Then edit src/data/anniversary.ts -> photos array to update captions, descriptions, and paths (e.g. '/photos/photo1.jpg').
+To add more memories, place the image files in this folder and add their paths,
+captions, and descriptions to the photos array in src/data/anniversary.ts.
 The Photo Gallery automatically supports as many photos as you add to that list!

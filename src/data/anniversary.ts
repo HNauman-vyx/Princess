@@ -108,27 +108,21 @@ export const ANNIVERSARY_DATA: AnniversaryContent = {
   photos: [
     {
       id: 'memory-1',
-      src: '/photos/photo1.jpg',
-      caption: '[Placeholder Caption 1 — e.g. Our Favorite Smile]',
-      dateLabel: 'Early Days',
+      src: '/photos/our-little-call.png',
+      caption: 'A Little Call, A Lot of Comfort',
+      dateLabel: 'Our Favorite Calls',
       description:
-        '[Replace /photos/photo1.jpg and write a short personal memory here.]'
+        'Headphones on, smiles close by, and a familiar face on the screen. Even an ordinary call feels like home when it is with you.',
+      filter: 'rose-glow'
     },
     {
       id: 'memory-2',
-      src: '/photos/photo2.jpg',
-      caption: '[Placeholder Caption 2 — e.g. A Little Adventure Together]',
-      dateLabel: 'Halfway There',
+      src: '/photos/our-silly-filter-moment.png',
+      caption: 'Our Silly Filter Moment',
+      dateLabel: 'Just Us Being Us',
       description:
-        '[Replace /photos/photo2.jpg and describe what made this moment special.]'
-    },
-    {
-      id: 'memory-3',
-      src: '/photos/photo3.jpg',
-      caption: '[Placeholder Caption 3 — e.g. Brighter Days Ahead]',
-      dateLabel: 'Chapter 09',
-      description:
-        '[Replace /photos/photo3.jpg with your favorite recent photo together.]'
+        'Funny little stickers, soft smiles, and a call that turned a few playful seconds into a memory worth keeping.',
+      filter: 'dreamy-violet'
     }
   ],
 

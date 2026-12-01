@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
+  Sparkles,
   X
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
@@ -59,6 +60,9 @@ export function PhotoGalleryModal({ open, photos, onClose }: PhotoGalleryModalPr
 
   const currentPhoto = photos[index];
   const isImageMissing = currentPhoto ? Boolean(failedSrcs[currentPhoto.src]) : true;
+  const photoFilterClass = currentPhoto?.filter
+    ? `memory-photo-image--${currentPhoto.filter}`
+    : '';
 
   return (
     <AnimatePresence>
@@ -117,7 +121,7 @@ export function PhotoGalleryModal({ open, photos, onClose }: PhotoGalleryModalPr
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
-              <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/15 bg-slate-900/90 h-[38dvh] sm:h-[48dvh]">
+              <div className="memory-photo-stage relative flex-1 overflow-hidden rounded-2xl border border-white/15 bg-slate-900/90 h-[38dvh] sm:h-[48dvh]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentPhoto.id}
@@ -136,8 +140,14 @@ export function PhotoGalleryModal({ open, photos, onClose }: PhotoGalleryModalPr
                           onError={() =>
                             setFailedSrcs((prev) => ({ ...prev, [currentPhoto.src]: true }))
                           }
-                          className="h-full w-full cursor-zoom-in object-contain"
+                          className={`memory-photo-image ${photoFilterClass} h-full w-full cursor-zoom-in object-contain`}
                         />
+                        {currentPhoto.filter && (
+                          <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 shadow-lg backdrop-blur-md">
+                            <Sparkles className="h-3 w-3 text-pink-200" />
+                            {currentPhoto.filter === 'rose-glow' ? 'Rose glow' : 'Dreamy violet'}
+                          </span>
+                        )}
                         <button
                           type="button"
                           onClick={() => setLightboxOpen(true)}
@@ -228,7 +238,7 @@ export function PhotoGalleryModal({ open, photos, onClose }: PhotoGalleryModalPr
                   exit={{ scale: 0.92, opacity: 0 }}
                   src={currentPhoto.src}
                   alt={currentPhoto.caption}
-                  className="max-h-[80dvh] max-w-[92vw] rounded-2xl object-contain shadow-2xl"
+                  className={`memory-photo-image ${photoFilterClass} max-h-[80dvh] max-w-[92vw] rounded-2xl object-contain shadow-2xl`}
                 />
                 <p className="mt-3 font-serif text-lg text-sand-100 text-center">
                   {currentPhoto.caption}

@@ -42,3 +42,36 @@
   background: rgba(255, 255, 255, 0.25);
   border-radius: 999px;
 }
+
+.memory-photo-stage {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(251, 113, 133, 0.22), transparent 42%),
+    radial-gradient(ellipse at 82% 88%, rgba(167, 139, 250, 0.2), transparent 44%),
+    linear-gradient(145deg, #21172d, #101323 62%, #28152b);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.32),
+    inset 0 0 32px rgba(255, 255, 255, 0.06);
+}
+
+.memory-photo-stage::after {
+  position: absolute;
+  z-index: 1;
+  inset: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  content: '';
+  pointer-events: none;
+}
+
+.memory-photo-image {
+  transition: filter 300ms ease;
+}
+
+.memory-photo-image--rose-glow {
+  filter: saturate(1.12) sepia(0.08) hue-rotate(-7deg);
+}
+
+.memory-photo-image--dreamy-violet {
+  filter: saturate(1.16) contrast(1.03) hue-rotate(7deg);
+}
