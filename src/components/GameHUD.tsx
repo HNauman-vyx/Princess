@@ -147,7 +147,12 @@ export function GameHUD({
       {showTouchControls && (
         <>
           <div className="pointer-events-auto fixed bottom-5 left-5 sm:bottom-6 sm:left-6">
-            <VirtualJoystick onMove={onJoystickMove} />
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="rounded-full bg-slate-950/60 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur-md">
+                Move
+              </span>
+              <VirtualJoystick onMove={onJoystickMove} />
+            </div>
           </div>
 
           <div className="pointer-events-auto fixed bottom-5 right-5 sm:bottom-6 sm:right-6 flex items-end gap-3">
@@ -159,9 +164,10 @@ export function GameHUD({
               }}
               style={{ touchAction: 'none' }}
               aria-label="Jump"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-slate-950/55 text-white shadow-lg backdrop-blur-md active:scale-90 active:bg-white/25"
+              className="flex h-12 w-12 flex-col items-center justify-center rounded-full border border-white/35 bg-slate-950/55 text-white shadow-lg backdrop-blur-md active:scale-90 active:bg-white/25"
             >
               <ArrowUp className="h-5 w-5" />
+              <span className="text-[8px] font-bold uppercase tracking-wider">Jump</span>
             </button>
 
             <button

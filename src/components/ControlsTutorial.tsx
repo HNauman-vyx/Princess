@@ -25,11 +25,12 @@ export function ControlsTutorial({ visible, isTouchMode, onDismiss }: ControlsTu
                 <Gamepad2 className="h-4 w-4 shrink-0 text-lagoon-400" />
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span>
-                    <strong className="text-sand-200">Joystick</strong> to walk
+                    <strong className="text-sand-200">Move pad</strong> to walk
                   </span>
                   <span className="text-white/35">•</span>
                   <span>
-                    <strong className="text-sand-200">Tap button</strong> at glowing spots
+                    Move near a glowing spot, then tap{' '}
+                    <strong className="text-sand-200">Open</strong> for its note or photos
                   </span>
                   <span className="text-white/35">•</span>
                   <span>
