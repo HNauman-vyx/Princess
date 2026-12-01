@@ -7,7 +7,6 @@ import { GameHUD } from './components/GameHUD';
 import { OpeningScreen } from './components/OpeningScreen';
 import { PauseMenu } from './components/PauseMenu';
 import { PhotoGalleryModal } from './components/PhotoGalleryModal';
-import { PortraitOverlay } from './components/PortraitOverlay';
 import { ANNIVERSARY_DATA } from './data/anniversary';
 import { GameEngine } from './game/GameEngine';
 import {
@@ -23,15 +22,6 @@ function detectTouchDevice(): boolean {
   return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 }
 
-function detectPortraitOrientation(): boolean {
-  if (typeof window === 'undefined') return false;
-
-  const orientationType = window.screen.orientation?.type;
-  return orientationType
-    ? orientationType.startsWith('portrait')
-    : window.matchMedia('(orientation: portrait)').matches;
-}
-
 function GameRoot() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
@@ -40,7 +30,6 @@ function GameRoot() {
   const tutorialTimerRef = useRef<number | null>(null);
 
   const [webglError, setWebglError] = useState<string | null>(null);
-  const [isPortrait, setIsPortrait] = useState<boolean>(detectPortraitOrientation);
   const [mode, setMode] = useState<GameMode>('opening');
   const [pauseMenuOpen, setPauseMenuOpen] = useState(false);
   const [activeCheckpoint, setActiveCheckpoint] = useState<CheckpointData | null>(null);
@@ -60,7 +49,6 @@ function GameRoot() {
   nearbyRef.current = nearbyCheckpoint;
 
   const isOverlayBlocking =
-    isPortrait ||
     pauseMenuOpen ||
     activeCheckpoint !== null ||
     galleryOpen ||
@@ -74,27 +62,6 @@ function GameRoot() {
       engineRef.current?.setMoveInput(0, 0);
     }
   }, [isOverlayBlocking]);
-
-  // Orientation detection (no forced lock APIs)
-  useEffect(() => {
-    const portraitQuery = window.matchMedia('(orientation: portrait)');
-    const checkOrientation = () => setIsPortrait(detectPortraitOrientation());
-
-    checkOrientation();
-    portraitQuery.addEventListener('change', checkOrientation);
-    window.screen.orientation?.addEventListener('change', checkOrientation);
-    window.addEventListener('resize', checkOrientation);
-    window.addEventListener('orientationchange', checkOrientation);
-    window.visualViewport?.addEventListener('resize', checkOrientation);
-
-    return () => {
-      portraitQuery.removeEventListener('change', checkOrientation);
-      window.screen.orientation?.removeEventListener('change', checkOrientation);
-      window.removeEventListener('resize', checkOrientation);
-      window.removeEventListener('orientationchange', checkOrientation);
-      window.visualViewport?.removeEventListener('resize', checkOrientation);
-    };
-  }, []);
 
   // Initialize Three.js GameEngine
   useEffect(() => {
@@ -170,7 +137,7 @@ function GameRoot() {
       if (mode !== 'playing') return;
 
       if (e.code === 'Escape') {
-        if (!activeCheckpoint && !galleryOpen && !endingOpen && !isPortrait) {
+        if (!activeCheckpoint && !galleryOpen && !endingOpen) {
           e.preventDefault();
           setPauseMenuOpen((prev) => !prev);
         }
@@ -224,7 +191,7 @@ function GameRoot() {
       window.removeEventListener('keyup', handleKeyUp);
       window.removeEventListener('blur', handleBlur);
     };
-  }, [mode, isOverlayBlocking, activeCheckpoint, galleryOpen, endingOpen, isPortrait]);
+  }, [mode, isOverlayBlocking, activeCheckpoint, galleryOpen, endingOpen]);
 
   const handleEnterWorld = useCallback(() => {
     setMode('playing');
@@ -288,7 +255,7 @@ function GameRoot() {
   }
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-slate-950 select-none">
+    <div className="game-shell relative h-screen w-screen overflow-hidden bg-slate-950 select-none">
       {/* Fullscreen 3D World Canvas */}
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
 
@@ -348,9 +315,6 @@ function GameRoot() {
         onToggleShadows={handleToggleShadows}
         onToggleTouchControls={() => setTouchControlsEnabled((p) => !p)}
       />
-
-      {/* Portrait Mode Gate */}
-      <PortraitOverlay visible={isPortrait} />
     </div>
   );
 }
