@@ -31,6 +31,9 @@ export function PortraitOverlay({ visible }: PortraitOverlayProps) {
           <p className="mt-3 text-xs uppercase tracking-[0.2em] text-white/55">
             Landscape View Required
           </p>
+          <p className="mt-2 max-w-xs text-xs leading-relaxed text-white/45">
+            If the screen stays upright, turn on Auto-rotate in your phone settings.
+          </p>
         </motion.div>
       )}
     </AnimatePresence>

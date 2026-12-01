@@ -23,6 +23,15 @@ function detectTouchDevice(): boolean {
   return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 }
 
+function detectPortraitOrientation(): boolean {
+  if (typeof window === 'undefined') return false;
+
+  const orientationType = window.screen.orientation?.type;
+  return orientationType
+    ? orientationType.startsWith('portrait')
+    : window.matchMedia('(orientation: portrait)').matches;
+}
+
 function GameRoot() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
@@ -31,9 +40,7 @@ function GameRoot() {
   const tutorialTimerRef = useRef<number | null>(null);
 
   const [webglError, setWebglError] = useState<string | null>(null);
-  const [isPortrait, setIsPortrait] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerHeight > window.innerWidth : false
-  );
+  const [isPortrait, setIsPortrait] = useState<boolean>(detectPortraitOrientation);
   const [mode, setMode] = useState<GameMode>('opening');
   const [pauseMenuOpen, setPauseMenuOpen] = useState(false);
   const [activeCheckpoint, setActiveCheckpoint] = useState<CheckpointData | null>(null);
@@ -70,15 +77,22 @@ function GameRoot() {
 
   // Orientation detection (no forced lock APIs)
   useEffect(() => {
-    const checkOrientation = () => {
-      setIsPortrait(window.innerHeight > window.innerWidth);
-    };
+    const portraitQuery = window.matchMedia('(orientation: portrait)');
+    const checkOrientation = () => setIsPortrait(detectPortraitOrientation());
+
     checkOrientation();
+    portraitQuery.addEventListener('change', checkOrientation);
+    window.screen.orientation?.addEventListener('change', checkOrientation);
     window.addEventListener('resize', checkOrientation);
     window.addEventListener('orientationchange', checkOrientation);
+    window.visualViewport?.addEventListener('resize', checkOrientation);
+
     return () => {
+      portraitQuery.removeEventListener('change', checkOrientation);
+      window.screen.orientation?.removeEventListener('change', checkOrientation);
       window.removeEventListener('resize', checkOrientation);
       window.removeEventListener('orientationchange', checkOrientation);
+      window.visualViewport?.removeEventListener('resize', checkOrientation);
     };
   }, []);
 
