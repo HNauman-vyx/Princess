@@ -19,10 +19,13 @@ import {
 
 function detectTouchDevice(): boolean {
   if (typeof window === 'undefined') return false;
+
   return (
     'ontouchstart' in window ||
     navigator.maxTouchPoints > 0 ||
-    window.matchMedia('(pointer: coarse)').matches
+    window.matchMedia(
+      '(pointer: coarse), (max-width: 767px), (max-width: 1024px) and (max-height: 600px)'
+    ).matches
   );
 }
 
@@ -66,6 +69,16 @@ function GameRoot() {
       engineRef.current?.setMoveInput(0, 0);
     }
   }, [isOverlayBlocking]);
+
+  useEffect(() => {
+    const updateTouchControls = () => setTouchControlsEnabled(detectTouchDevice());
+    window.addEventListener('resize', updateTouchControls);
+    window.addEventListener('orientationchange', updateTouchControls);
+    return () => {
+      window.removeEventListener('resize', updateTouchControls);
+      window.removeEventListener('orientationchange', updateTouchControls);
+    };
+  }, []);
 
   // Initialize Three.js GameEngine
   useEffect(() => {

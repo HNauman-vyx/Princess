@@ -28,7 +28,7 @@
   padding-left: max(16px, env(safe-area-inset-left));
 }
 
-@media (orientation: portrait) and (max-width: 767px) and (pointer: coarse) {
+@media (orientation: portrait) and (max-width: 767px) {
   .game-shell {
     position: fixed;
     top: 50%;
